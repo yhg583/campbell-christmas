@@ -95,6 +95,19 @@ h1 { font-family: var(--display); font-size: clamp(40px, 10vw, 68px); line-heigh
 .sent-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .sent-row label { font-weight: 600; font-size: 15px; }
 .sent-row input { width: 110px !important; }
+.done { text-align: center; padding-block: 8px 4px; }
+.done:focus { outline: none; }
+.done-check { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: var(--pine); color: #fff; display: grid; place-items: center; animation: pop .5s cubic-bezier(.2,1.5,.4,1); }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.done h2 { color: var(--ink); }
+.done-what { margin: 10px auto 4px; font-size: 18px; max-width: 34ch; overflow-wrap: anywhere; }
+.done-what b { font-weight: 700; }
+.done-sub { margin: 0 auto; color: var(--ink-dim); max-width: 38ch; }
+.done-extra { margin: 16px auto 0; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); font-size: 15px; max-width: 40ch; }
+.done-extra a { color: var(--berry-deep); font-weight: 700; text-underline-offset: 3px; }
+.done-acts { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; align-items: center; margin-top: 16px; }
+.fund .done { margin-top: 16px; padding: 18px 14px; border-radius: 14px; background: var(--pine-soft); }
+.fund .done-check { width: 52px; height: 52px; }
 .next { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--pine-soft); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
 .next p { margin: 0; font-weight: 600; }
 .next p span { display: block; font-weight: 500; font-size: 14px; color: var(--ink-dim); }
@@ -212,7 +225,7 @@ input[type=text]:focus, input[type=number]:focus { border-color: var(--berry); o
 .covered { font-family: var(--display); color: var(--pine); font-size: 22px; margin-top: 8px; }
 
 /* ---------- misc ---------- */
-.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 20; box-shadow: 0 12px 30px -10px rgba(0,0,0,.7); transition: transform .35s cubic-bezier(.2,1.3,.4,1); max-width: calc(100% - 32px); text-align: center; }
+.toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top, 0px)); transform: translate(-50%, calc(-100% - 40px)); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 20; box-shadow: 0 12px 30px -10px rgba(0,0,0,.7); transition: transform .35s cubic-bezier(.2,1.3,.4,1); width: max-content; max-width: min(420px, calc(100% - 32px)); text-align: center; }
 .toast.show { transform: translate(-50%, 0); }
 .toast.bad { background: var(--berry-deep); color: #fff; }
 .host-bar { background: var(--glow); color: var(--ink); font-weight: 700; text-align: center; padding: 8px 16px; font-size: 14px; position: relative; z-index: 2; }
@@ -324,6 +337,8 @@ footer button { color: var(--frost-dim); }
   <section aria-label="Sign up">
     <div class="wrap split">
       <form class="card" id="bring" novalidate>
+        <div class="done" id="doneSide" tabindex="-1" role="status" hidden></div>
+        <div id="formBody">
         <span class="step-tag">For the table</span>
         <h2 id="formHead">Bring a side</h2>
         <p class="lede" id="formLede">Pick something, and it shows up on the table for everyone right away.</p>
@@ -357,9 +372,6 @@ footer button { color: var(--frost-dim); }
           <button class="btn btn-berry" type="submit" id="submitBtn">Put it on the table</button>
           <button class="linkish" type="button" id="cancelEdit" hidden>Cancel edit</button>
         </div>
-        <div class="next" id="nextMeat" hidden>
-          <p>You're all set. Thank you!<span>Want to chip in for the meat too? Totally optional.</span></p>
-          <a class="btn btn-soft" href="#meat">See the meat fund</a>
         </div>
         <div class="mine" id="mine" hidden>
           <h3>Your sign-ups on this phone</h3>
@@ -371,10 +383,6 @@ footer button { color: var(--frost-dim); }
         <span class="step-tag soft">Optional · if you're able</span>
         <h2>Chip in for the meat</h2>
         <p class="lede">We're picking up catered meat for everyone. If you'd like to chip in, any amount helps. Everyone eats either way.</p>
-        <div class="next" id="nextSide" hidden>
-          <p>Thank you for chipping in!<span>If you'd like to bring a side too, the table could use one.</span></p>
-          <a class="btn btn-soft" href="#bring">See what's needed</a>
-        </div>
         <div class="meter" aria-live="polite">
           <div class="meter-nums"><span class="meter-big" id="raised">$0</span><span class="meter-goal" id="goal">of $350</span></div>
           <div class="bar" role="progressbar" aria-labelledby="raised" aria-valuemin="0" id="bar"><div class="bar-fill" id="barFill"></div></div>
@@ -395,6 +403,7 @@ footer button { color: var(--frost-dim); }
           <div class="err" id="chipErr" role="alert" hidden></div>
           <button class="linkish" type="button" id="notYet">Not yet</button>
         </div>
+        <div class="done" id="doneChip" tabindex="-1" role="status" hidden></div>
         <ul class="dishes" id="chipMine"></ul>
         <p class="small-print">Other people only see the total. The tally adds up what people say they sent, so it can be a little behind Venmo.</p>
       </div>
@@ -609,8 +618,6 @@ function render() {
   $('partMeatGo').textContent = meatDone ? 'Add more' : 'Chip in';
   $('partHead').textContent = sideDone || meatDone ? 'Your part:' : 'Two ways to help:';
   $('partDone').hidden = !sideDone;
-  $('nextMeat').hidden = !(sideDone && !meatDone) || !!editing;
-  $('nextSide').hidden = !(meatDone && !sideDone);
 
   // meat fund
   const raised = chips.reduce((s, c) => s + c.amt, 0), goal = Number(config.goal) || 0;
@@ -669,6 +676,7 @@ $('dish').addEventListener('input', () => {
 $('catChips').addEventListener('change', () => { catTouched = true; });
 function pickCat(id, touch = true) { const el = $('cat-' + id); if (el) el.checked = true; if (touch) catTouched = true; }
 function startWith(catId) {
+  hideSideDone();
   pickCat(catId);
   $('bring').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => ($('name').value ? $('dish') : $('name')).focus({ preventScroll: true }), reduceMotion ? 0 : 450);
@@ -702,14 +710,47 @@ $('bring').addEventListener('submit', async (e) => {
     mine.add(id); saveMine(); store.set('clg-name', name); $('chipName').value ||= name;
     fresh.add(id);
     const wasEdit = !!editing;
+    const n = ppl;
     resetForm();
     render();
-    toast(wasEdit ? 'Saved your changes.' : `Thanks, ${name.split(' ')[0]}! ${dish} is on the table.`);
     celebrate(btn);
-    if (!wasEdit) setTimeout(() => document.getElementById('c-' + cat)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 300);
+    showSideDone({ name, dish, cat, n, wasEdit });
   } catch (err) { formError(err.message || 'Something went wrong. Try again.'); }
   finally { btn.disabled = false; setSubmitLabel(); }
 });
+const CHECK = () => { const d = h('div', { class: 'done-check', 'aria-hidden': 'true' }); d.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>'; return d; };
+const whenWhere = () => `${new Date(config.start).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at ${new Date(config.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}, ${config.place}`;
+function showSideDone({ name, dish, cat, n, wasEdit }) {
+  const label = (config.categories.find((c) => c.id === cat) || { label: 'Something else' }).label;
+  const gaveMeat = live('chip').some((c) => mine.has(c.id));
+  const panel = $('doneSide');
+  panel.replaceChildren(...[
+    CHECK(),
+    h('h2', {}, wasEdit ? 'Changes saved' : "You're signed up!"),
+    h('p', { class: 'done-what' }, h('b', {}, dish), ` · ${label}`, n > 1 ? ` · party of ${n}` : ''),
+    h('p', { class: 'done-sub' }, wasEdit ? 'Everyone sees the update now.' : `Thanks, ${name.split(' ')[0]}. It's on the table for everyone to see, and you're all set. See you ${whenWhere()}.`),
+    gaveMeat ? null : h('div', { class: 'done-extra' }, 'Want to chip in for the meat too? It\'s optional. ', h('a', { href: '#meat' }, 'See the meat fund')),
+    h('div', { class: 'done-acts' },
+      h('button', { class: 'btn btn-soft', type: 'button', onclick: () => { hideSideDone(); $('dish').focus(); } }, 'Bring another dish'),
+      h('button', { class: 'linkish', type: 'button', onclick: () => document.getElementById('c-' + cat)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }) }, 'See it on the table'))].filter(Boolean));
+  $('formBody').hidden = true; panel.hidden = false;
+  $('bring').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  panel.focus({ preventScroll: true });
+}
+function hideSideDone() { $('doneSide').hidden = true; $('formBody').hidden = false; }
+function showChipDone(name, amt) {
+  const broughtSide = live('dish').some((d) => mine.has(d.id));
+  const panel = $('doneChip');
+  panel.replaceChildren(...[
+    CHECK(),
+    h('h2', {}, `Thank you, ${name.split(' ')[0]}!`),
+    h('p', { class: 'done-what' }, h('b', {}, money(amt)), ' added to the tally.'),
+    h('p', { class: 'done-sub' }, broughtSide ? "You're all set. See you there!" : "That's all you need to do here."),
+    broughtSide ? null : h('div', { class: 'done-extra' }, 'If you\'d like to bring a side too, the table could use one. ', h('a', { href: '#bring' }, "See what's needed"))].filter(Boolean));
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  panel.focus({ preventScroll: true });
+}
 function resetForm() {
   editing = null; dupOk = false; catTouched = false;
   $('dish').value = ''; $('note').value = ''; setPpl(1);
@@ -717,12 +758,14 @@ function resetForm() {
   $('formHead').textContent = 'Bring a side'; $('cancelEdit').hidden = true; $('dupWarn').hidden = true; setSubmitLabel();
 }
 function edit(d) {
+  hideSideDone();
   editing = d; dupOk = false;
   $('name').value = d.name; $('dish').value = d.dish; $('note').value = d.note || ''; setPpl(d.n); pickCat(d.cat in Object.fromEntries(config.categories.map((c) => [c.id, 1])) ? d.cat : 'other');
   $('formHead').textContent = 'Change your dish'; $('cancelEdit').hidden = false; setSubmitLabel(); formError('');
   $('bring').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); $('dish').focus({ preventScroll: true });
 }
 $('cancelEdit').onclick = resetForm;
+$('partSide').addEventListener('click', hideSideDone);
 
 const pendingRemove = new Map();
 async function remove(id, label) {
@@ -776,6 +819,7 @@ function updateVenmo() {
 $('venmoBtn').addEventListener('click', (e) => {
   if ($('venmoBtn').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
   setTimeout(() => {
+    $('doneChip').hidden = true;
     $('step2').hidden = false;
     $('step2Text').textContent = 'Sent it? Add it to the tally.';
     $('sentAmt').value = chosenAmt || '';
@@ -795,7 +839,7 @@ $('logBtn').onclick = async () => {
     await publish({ k: 'chip', id, name, amt, c: Date.now() });
     mine.add(id); saveMine(); store.set('clg-name', name); $('name').value ||= name;
     $('step2').hidden = true; render(); celebrate(btn);
-    toast(`Thank you, ${name.split(' ')[0]}! Added ${money(amt)}.`);
+    showChipDone(name, amt);
   } catch (e) { err.textContent = e.message; err.hidden = false; }
   finally { btn.disabled = false; }
 };
@@ -814,7 +858,7 @@ $('copyNeeded').onclick = async (e) => {
 
 // ---------- little delights ----------
 let toastT;
-function toast(msg, bad) { const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
+function toast(msg, bad) { const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 4500); }
 function celebrate(el) {
   document.body.classList.add('party'); setTimeout(() => document.body.classList.remove('party'), 2200);
   if (reduceMotion || !el) return;

@@ -213,6 +213,13 @@ input[type=text]:focus, input[type=number]:focus { border-color: var(--berry); o
 .amts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .amts .chip span { font-size: 16px; padding: 9px 16px; font-variant-numeric: tabular-nums; }
 .other-amt { width: 110px !important; }
+.host-add { margin-top: 16px; padding: 14px; border-radius: 12px; border: 2px dashed var(--glow); background: #fff8e8; }
+.host-add h3 { font-family: var(--body); font-size: 16px; font-weight: 700; }
+.host-add p { margin: 2px 0 10px; font-size: 14px; color: var(--ink-dim); }
+.host-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.host-row #hostName { flex: 1 1 150px; }
+.host-row #hostAmt { width: 100px; }
+.venmo-hint { margin: 8px 0 0; font-size: 14px; color: var(--ink-dim); }
 .handle { font-size: 14px; color: var(--ink-dim); margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .handle code { font-family: var(--body); font-weight: 700; color: var(--ink); background: var(--paper-2); padding: 3px 8px; border-radius: 6px; }
 .step2 { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--pine-soft); }
@@ -390,7 +397,8 @@ footer button { color: var(--frost-dim); }
           <div class="covered" id="covered" hidden>The meat is covered. Thank you!</div>
         </div>
         <div class="amts" role="radiogroup" aria-label="Amount" id="amts"></div>
-        <a class="btn btn-berry" id="venmoBtn" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+        <a class="btn btn-berry" id="venmoBtn" href="#">Chip in on Venmo</a>
+        <p class="venmo-hint" id="venmoHint">Opens the Venmo app. Come back here after to add it to the tally.</p>
         <div class="handle" id="handleRow"></div>
         <div class="step2" id="step2" hidden>
           <p id="step2Text">Sent it? Add it to the tally.</p>
@@ -404,6 +412,18 @@ footer button { color: var(--frost-dim); }
           <button class="linkish" type="button" id="notYet">Not yet</button>
         </div>
         <div class="done" id="doneChip" tabindex="-1" role="status" hidden></div>
+        <div class="host-add" id="hostAdd" hidden>
+          <h3>Host: add a payment</h3>
+          <p>For someone who paid on Venmo but didn't add it here.</p>
+          <div class="host-row">
+            <label class="sr" for="hostName">Name</label>
+            <input type="text" id="hostName" maxlength="40" placeholder="Name on Venmo">
+            <label class="sr" for="hostAmt">Amount</label>
+            <input type="number" id="hostAmt" min="1" max="2000" step="1" inputmode="numeric" placeholder="$">
+            <button class="btn btn-pine" type="button" id="hostAddBtn">Add</button>
+          </div>
+          <div class="err" id="hostErr" role="alert" hidden></div>
+        </div>
         <ul class="dishes" id="chipMine"></ul>
         <p class="small-print">Other people only see the total. The tally adds up what people say they sent, so it can be a little behind Venmo.</p>
       </div>
@@ -463,6 +483,7 @@ async function boot() {
   loaded = true;
   render();
   listen();
+  resumePending();
 }
 
 async function fetchSnapshot() {
@@ -635,6 +656,7 @@ function render() {
     h('div', { class: 'dish-name' }, `${money(c.amt)} from ${c.name}`),
     h('div', { class: 'dish-acts' }, h('button', { class: 'mini danger', type: 'button', 'data-rid': c.id, onclick: () => remove(c.id, `${money(c.amt)} from ${c.name}`) }, 'Remove')))));
   updateVenmo();
+  $('hostAdd').hidden = !host;
 }
 
 function dishRow(d, compact) {
@@ -816,17 +838,43 @@ function updateVenmo() {
       setTimeout(() => (e.target.textContent = 'Copy'), 1800); } }, 'Copy'));
   }
 }
+// Venmo opens in this same tab (the app takes over on phones that have it).
+// Remember that a payment was started, so the tally box is waiting on return.
+const PENDING = 'clg-pending-chip';
+function showStep2(amt) {
+  $('doneChip').hidden = true;
+  $('step2').hidden = false;
+  $('step2Text').textContent = 'Sent it? Add it to the tally.';
+  $('sentAmt').value = amt || '';
+  $('logBtn').textContent = 'Add to the tally';
+}
+function clearPending() { try { sessionStorage.removeItem(PENDING); } catch {} }
+function resumePending() {
+  let p = null; try { p = JSON.parse(sessionStorage.getItem(PENDING) || 'null'); } catch {}
+  if (!p || Date.now() - p.at > 2 * 3600e3) return;
+  if ($('step2').hidden) showStep2(p.amt);
+  $('step2').scrollIntoView({ behavior: 'auto', block: 'center' });
+}
 $('venmoBtn').addEventListener('click', (e) => {
   if ($('venmoBtn').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
-  setTimeout(() => {
-    $('doneChip').hidden = true;
-    $('step2').hidden = false;
-    $('step2Text').textContent = 'Sent it? Add it to the tally.';
-    $('sentAmt').value = chosenAmt || '';
-    $('logBtn').textContent = 'Add to the tally';
-  }, 400);
+  showStep2(chosenAmt);
+  try { sessionStorage.setItem(PENDING, JSON.stringify({ amt: chosenAmt, at: Date.now() })); } catch {}
 });
-$('notYet').onclick = () => { $('step2').hidden = true; };
+addEventListener('pageshow', (e) => { if (e.persisted) resumePending(); });
+$('hostAddBtn').onclick = async () => {
+  const name = $('hostName').value.replace(/\s+/g, ' ').trim(), amt = parseInt($('hostAmt').value, 10), err = $('hostErr');
+  err.hidden = true;
+  if (!name) { err.textContent = 'Add the name from Venmo.'; err.hidden = false; $('hostName').focus(); return; }
+  if (!(amt >= 1 && amt <= LIMITS.amount)) { err.textContent = `Enter an amount from $1 to ${money(LIMITS.amount)}.`; err.hidden = false; $('hostAmt').focus(); return; }
+  const btn = $('hostAddBtn'); btn.disabled = true;
+  try {
+    await publish({ k: 'chip', id: newId(), name, amt, c: Date.now() }); // not added to this phone's own list
+    $('hostName').value = ''; $('hostAmt').value = '';
+    render(); toast(`Added ${money(amt)} from ${name}.`);
+  } catch (e) { err.textContent = e.message; err.hidden = false; }
+  finally { btn.disabled = false; }
+};
+$('notYet').onclick = () => { $('step2').hidden = true; clearPending(); };
 $('logBtn').onclick = async () => {
   const name = $('chipName').value.replace(/\s+/g, ' ').trim(), err = $('chipErr');
   err.hidden = true;
@@ -838,7 +886,7 @@ $('logBtn').onclick = async () => {
     const id = newId();
     await publish({ k: 'chip', id, name, amt, c: Date.now() });
     mine.add(id); saveMine(); store.set('clg-name', name); $('name').value ||= name;
-    $('step2').hidden = true; render(); celebrate(btn);
+    $('step2').hidden = true; clearPending(); render(); celebrate(btn);
     showChipDone(name, amt);
   } catch (e) { err.textContent = e.message; err.hidden = false; }
   finally { btn.disabled = false; }

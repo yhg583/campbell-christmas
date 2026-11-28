@@ -6,13 +6,14 @@ Live: https://yhg583.github.io/campbell-christmas/
 
 ## Change the details
 Edit `config.json` (on GitHub: open the file, click the pencil, then **Commit changes**). The page updates in about a minute.
-- `venmo`: the Venmo username, without the @. Until it is set, the button says "Venmo link coming soon".
+- `venmo`: the Venmo username, without the @. The button opens Venmo in the same tab (the app takes over on phones that have it), and the page reopens the "add it to the tally" box when people come back.
 - `goal`: the meat goal in dollars. Set it to `0` to hide the progress bar.
 - `categories`: each kind of side, how many are needed (`need`), and example dishes.
 - `address`: optional street address, shown next to "The Sanders' house".
 
 ## Host view
 Add `#host` to the end of the link to remove anyone's entry and see every Venmo pledge with names.
+The meat card also gets a **Host: add a payment** box: when someone pays on Venmo but never adds it here, enter their name and amount so the tally stays right.
 Each person can edit or remove their own entries from the phone they used.
 
 ## How saving works

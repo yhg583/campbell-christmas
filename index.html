@@ -36,6 +36,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--night); color: var(--frost);
@@ -71,6 +72,23 @@ h1 { font-family: var(--display); font-size: clamp(40px, 10vw, 68px); line-heigh
 .btn-ghost { background: rgba(228,237,243,.1); color: var(--frost); box-shadow: inset 0 0 0 1.5px rgba(228,237,243,.35); }
 .btn-ghost:hover { background: rgba(228,237,243,.18); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.part { margin-top: 18px; display: grid; gap: 8px; max-width: 440px; }
+.part-head { font-size: 14px; font-weight: 700; color: var(--frost); letter-spacing: .02em; }
+.part-step { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 14px; text-decoration: none; color: var(--frost); background: rgba(228,237,243,.07); box-shadow: inset 0 0 0 1.5px rgba(228,237,243,.22); transition: background .15s ease; }
+.part-step:hover { background: rgba(228,237,243,.13); }
+.part-step .num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 18px; background: var(--berry); color: #fff; }
+.part-step b { display: block; font-size: 17px; line-height: 1.2; }
+.part-step small { display: block; font-size: 14px; color: var(--frost-dim); overflow-wrap: anywhere; }
+.part-step .go { font-weight: 700; color: var(--glow); font-size: 14px; white-space: nowrap; }
+.part-step.done { box-shadow: inset 0 0 0 1.5px rgba(111,191,143,.55); }
+.part-step.done .num { background: var(--pine); }
+.part-step.done small { color: #b9dcc7; }
+.part-step.done .go { color: #b9dcc7; font-weight: 600; }
+.part-done { font-family: var(--hand); font-size: 24px; color: var(--glow); }
+.step-tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--berry-deep); }
+.next { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--pine-soft); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.next p { margin: 0; font-weight: 600; }
+.next p span { display: block; font-weight: 500; font-size: 14px; color: var(--ink-dim); }
 .cal { margin-top: 12px; font-size: 14px; color: var(--frost-dim); display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; }
 .cal a { color: var(--frost); text-underline-offset: 3px; }
 
@@ -263,9 +281,19 @@ footer button { color: var(--frost-dim); }
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span id="where">The Sanders' house</span></li>
       </ul>
       <div class="countdown" id="countdown"></div>
-      <div class="ctas">
-        <a class="btn btn-berry" href="#bring">Bring a side</a>
-        <a class="btn btn-ghost" href="#meat">Chip in for the meat</a>
+      <div class="part" id="part">
+        <div class="part-head" id="partHead">Everyone does both:</div>
+        <a class="part-step" id="partSide" href="#bring">
+          <span class="num" aria-hidden="true">1</span>
+          <span><b>Bring a side</b><small id="partSideSub">Pick something the table still needs</small></span>
+          <span class="go" id="partSideGo">Start</span>
+        </a>
+        <a class="part-step" id="partMeat" href="#meat">
+          <span class="num" aria-hidden="true">2</span>
+          <span><b>Chip in for the meat</b><small id="partMeatSub">Send a few dollars on Venmo for the catering</small></span>
+          <span class="go" id="partMeatGo">Start</span>
+        </a>
+        <div class="part-done" id="partDone" hidden>You're all set. See you on the 8th!</div>
       </div>
       <div class="cal"><span>Add to calendar:</span> <a id="icsLink" href="#" download="christmas-at-the-sanders.ics">Apple / Outlook</a> <a id="gcalLink" href="#" target="_blank" rel="noopener">Google</a></div>
     </div>
@@ -287,6 +315,7 @@ footer button { color: var(--frost-dim); }
   <section aria-label="Sign up">
     <div class="wrap split">
       <form class="card" id="bring" novalidate>
+        <span class="step-tag">Step 1 of 2</span>
         <h2 id="formHead">Bring a side</h2>
         <p class="lede" id="formLede">Pick something, and it shows up on the table for everyone right away.</p>
         <div class="field">
@@ -319,6 +348,10 @@ footer button { color: var(--frost-dim); }
           <button class="btn btn-berry" type="submit" id="submitBtn">Put it on the table</button>
           <button class="linkish" type="button" id="cancelEdit" hidden>Cancel edit</button>
         </div>
+        <div class="next" id="nextMeat" hidden>
+          <p>Your side is on the table.<span>Next: chip in for the meat.</span></p>
+          <a class="btn btn-berry" href="#meat">Go to step 2</a>
+        </div>
         <div class="mine" id="mine" hidden>
           <h3>Your sign-ups on this phone</h3>
           <ul class="dishes" id="mineList"></ul>
@@ -326,9 +359,13 @@ footer button { color: var(--frost-dim); }
       </form>
 
       <div class="card fund" id="meat">
-        <span class="tag">the main event</span>
+        <span class="step-tag">Step 2 of 2</span>
         <h2>Chip in for the meat</h2>
-        <p class="lede">We're picking up catered meat for everyone. Send what you can on Venmo, then add it to the tally so we know how close we are.</p>
+        <p class="lede">On top of your side, everyone chips in for the catered meat. Send what you can on Venmo, then add it to the tally so we know how close we are.</p>
+        <div class="next" id="nextSide" hidden>
+          <p>Thanks for chipping in!<span>Don't forget to bring a side.</span></p>
+          <a class="btn btn-berry" href="#bring">Go to step 1</a>
+        </div>
         <div class="meter" aria-live="polite">
           <div class="meter-nums"><span class="meter-big" id="raised">$0</span><span class="meter-goal" id="goal">of $350</span></div>
           <div class="bar" role="progressbar" aria-labelledby="raised" aria-valuemin="0" id="bar"><div class="bar-fill" id="barFill"></div></div>
@@ -551,6 +588,21 @@ function render() {
   }
   checkDup();
 
+  // your part (this phone)
+  const myD = dishes.filter((d) => mine.has(d.id)), myC = chips.filter((c) => mine.has(c.id));
+  const sideDone = myD.length > 0, meatDone = myC.length > 0;
+  $('partSide').classList.toggle('done', sideDone); $('partMeat').classList.toggle('done', meatDone);
+  $('partSide').querySelector('.num').textContent = sideDone ? '✓' : '1';
+  $('partMeat').querySelector('.num').textContent = meatDone ? '✓' : '2';
+  $('partSideSub').textContent = sideDone ? myD.map((d) => d.dish).join(', ') : 'Pick something the table still needs';
+  $('partMeatSub').textContent = meatDone ? `${money(myC.reduce((s, c) => s + c.amt, 0))} sent. Thank you!` : 'Send a few dollars on Venmo for the catering';
+  $('partSideGo').textContent = sideDone ? 'Add another' : 'Start';
+  $('partMeatGo').textContent = meatDone ? 'Add more' : 'Start';
+  $('partHead').textContent = sideDone && meatDone ? 'Your part:' : sideDone || meatDone ? 'One more step:' : 'Everyone does both:';
+  $('partDone').hidden = !(sideDone && meatDone);
+  $('nextMeat').hidden = !(sideDone && !meatDone) || !!editing;
+  $('nextSide').hidden = !(meatDone && !sideDone);
+
   // meat fund
   const raised = chips.reduce((s, c) => s + c.amt, 0), goal = Number(config.goal) || 0;
   $('raised').textContent = money(raised);
@@ -644,7 +696,8 @@ $('bring').addEventListener('submit', async (e) => {
     const wasEdit = !!editing;
     resetForm();
     render();
-    toast(wasEdit ? 'Saved your changes.' : `Thanks, ${name.split(' ')[0]}! ${dish} is on the table.`);
+    const needMeat = !live('chip').some((c) => mine.has(c.id));
+    toast(wasEdit ? 'Saved your changes.' : `Thanks, ${name.split(' ')[0]}! ${dish} is on the table.${needMeat ? ' Next: chip in for the meat.' : ''}`);
     celebrate(btn);
     if (!wasEdit) setTimeout(() => document.getElementById('c-' + cat)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 300);
   } catch (err) { formError(err.message || 'Something went wrong. Try again.'); }
@@ -726,7 +779,8 @@ $('logBtn').onclick = async () => {
     const id = newId();
     await publish({ k: 'chip', id, name, amt: chosenAmt, c: Date.now() });
     mine.add(id); saveMine(); store.set('clg-name', name); $('name').value ||= name;
-    $('step2').hidden = true; render(); celebrate(btn); toast(`Thank you, ${name.split(' ')[0]}! Added ${money(chosenAmt)}.`);
+    $('step2').hidden = true; render(); celebrate(btn); const needSide = !live('dish').some((d) => mine.has(d.id));
+    toast(`Thank you, ${name.split(' ')[0]}! Added ${money(chosenAmt)}.${needSide ? " Don't forget your side." : ''}`);
   } catch (e) { err.textContent = e.message; err.hidden = false; }
   finally { btn.disabled = false; }
 };

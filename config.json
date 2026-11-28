@@ -5,19 +5,59 @@
   "address": "",
   "start": "2026-12-08T18:30:00",
   "end": "2026-12-08T21:30:00",
-  "venmo": "Your-Venmo-Handle",
-  "goal": 350,
+  "venmo": "Kirsten-Hanson-3",
+  "goal": 200,
   "meatNote": "Campbell LG Christmas - meat",
   "topic": "clg-xmas-740b0d29c6819642ed7f",
   "repo": "yhg583/campbell-christmas",
   "categories": [
-    { "id": "starch",  "label": "Potatoes & starches", "need": 3, "examples": "mashed potatoes, mac and cheese, stuffing" },
-    { "id": "veg",     "label": "Vegetables",          "need": 3, "examples": "green bean casserole, roasted carrots, corn" },
-    { "id": "salad",   "label": "Salads",              "need": 2, "examples": "green salad, fruit salad, pasta salad" },
-    { "id": "bread",   "label": "Rolls & bread",       "need": 2, "examples": "dinner rolls, cornbread, biscuits" },
-    { "id": "app",     "label": "Appetizers",          "need": 2, "examples": "cheese board, deviled eggs, spinach dip" },
-    { "id": "dessert", "label": "Desserts",            "need": 4, "examples": "pie, cookies, brownies, cake" },
-    { "id": "drink",   "label": "Drinks",              "need": 2, "examples": "cider, punch, sweet tea, coffee" },
-    { "id": "goods",   "label": "Plates, cups & ice",  "need": 2, "examples": "plates and napkins, cups, a bag of ice" }
+    {
+      "id": "starch",
+      "label": "Potatoes & starches",
+      "need": 3,
+      "examples": "mashed potatoes, mac and cheese, stuffing"
+    },
+    {
+      "id": "veg",
+      "label": "Vegetables",
+      "need": 3,
+      "examples": "green bean casserole, roasted carrots, corn"
+    },
+    {
+      "id": "salad",
+      "label": "Salads",
+      "need": 2,
+      "examples": "green salad, fruit salad, pasta salad"
+    },
+    {
+      "id": "bread",
+      "label": "Rolls & bread",
+      "need": 2,
+      "examples": "dinner rolls, cornbread, biscuits"
+    },
+    {
+      "id": "app",
+      "label": "Appetizers",
+      "need": 2,
+      "examples": "cheese board, deviled eggs, spinach dip"
+    },
+    {
+      "id": "dessert",
+      "label": "Desserts",
+      "need": 4,
+      "examples": "pie, cookies, brownies, cake"
+    },
+    {
+      "id": "drink",
+      "label": "Drinks",
+      "need": 2,
+      "examples": "cider, punch, sweet tea, coffee"
+    },
+    {
+      "id": "goods",
+      "label": "Plates, cups & ice",
+      "need": 2,
+      "examples": "plates and napkins, cups, a bag of ice"
+    }
   ]
 }

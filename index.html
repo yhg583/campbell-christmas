@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas at the Sanders'</title>
+<meta name="description" content="Campbell's Life Group Christmas party: sign up to bring a side and chip in for the meat.">
+<meta property="og:title" content="Christmas at the Sanders' · Tue Dec 8, 6:30 PM">
+<meta property="og:description" content="Sign up to bring a side, and chip in for the meat. Campbell's Life Group.">
+<meta name="theme-color" content="#0e1f2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 6 27h20z' fill='%232f6b4f'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23ffc56e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a winter night at the Sanders' — the lit house up top, then the table of place cards, then the meat fund. One deliberate dark look; paper cards carry the content. */
+:root {
+  --night: #0e1f2e;      /* sky */
+  --night-2: #16304a;    /* sky, lower */
+  --frost: #e4edf3;      /* text on night */
+  --frost-dim: #a9bccb;  /* secondary text on night */
+  --glow: #ffc56e;       /* lit windows, highlights */
+  --berry: #c93a4e;      /* primary action */
+  --berry-deep: #a32a3d;
+  --pine: #2f6b4f;       /* covered / done */
+  --pine-soft: #d9ebe0;
+  --paper: #fbf7ef;      /* cards */
+  --paper-2: #f2ebdd;
+  --ink: #1f2a33;        /* text on paper */
+  --ink-dim: #5e6b75;
+  --line: #e2d8c6;
+  --display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --r: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--night); color: var(--frost);
+  font: 16px/1.5 var(--body);
+  background-image: linear-gradient(180deg, var(--night) 0, var(--night-2) 620px, var(--night) 1400px);
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 400; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- hero ---------- */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.hero { position: relative; z-index: 1; padding-block: 20px 8px; }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: center; }
+@media (min-width: 820px) { .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 32px; } .hero { padding-block: 40px 24px; } }
+.scene { width: 100%; max-width: 520px; margin: 0 auto; display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--glow); font-weight: 600; }
+h1 { font-family: var(--display); font-size: clamp(40px, 10vw, 68px); line-height: 1.02; margin-top: 6px; letter-spacing: -.01em; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; list-style: none; color: var(--frost); font-weight: 500; }
+.facts li { display: flex; gap: 8px; align-items: center; }
+.facts svg { flex: none; color: var(--glow); }
+.countdown { display: inline-block; margin-top: 14px; font-family: var(--hand); font-size: 26px; color: var(--glow); transform: rotate(-2deg); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { appearance: none; border: 0; border-radius: 999px; padding: 13px 20px; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; line-height: 1.1; transition: transform .15s ease, background .15s ease; }
+.btn:active { transform: scale(.97); }
+.btn-berry { background: var(--berry); color: #fff; box-shadow: 0 6px 18px -6px rgba(201,58,78,.7); }
+.btn-berry:hover { background: var(--berry-deep); }
+.btn-ghost { background: rgba(228,237,243,.1); color: var(--frost); box-shadow: inset 0 0 0 1.5px rgba(228,237,243,.35); }
+.btn-ghost:hover { background: rgba(228,237,243,.18); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.cal { margin-top: 12px; font-size: 14px; color: var(--frost-dim); display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; }
+.cal a { color: var(--frost); text-underline-offset: 3px; }
+
+/* lights + windows */
+.bulb { animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.win { animation: flicker 7s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: .86; } 53% { opacity: 1; } }
+.party .bulb { animation-duration: .5s; }
+
+/* ---------- sections ---------- */
+main { position: relative; z-index: 1; }
+section { padding-block: 28px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+h2 { font-family: var(--display); font-size: clamp(28px, 6vw, 38px); line-height: 1.1; }
+.summary { color: var(--frost-dim); font-size: 15px; font-variant-numeric: tabular-nums; }
+.summary b { color: var(--frost); font-weight: 700; }
+
+.needed { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; align-items: center; }
+.needed-label { font-size: 14px; color: var(--frost-dim); margin-right: 2px; }
+.pill { appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; background: rgba(255,197,110,.14); color: var(--glow); box-shadow: inset 0 0 0 1.5px rgba(255,197,110,.45); }
+.pill:hover { background: rgba(255,197,110,.24); }
+.pill .n { font-variant-numeric: tabular-nums; opacity: .8; font-weight: 500; }
+
+/* table of categories */
+.table { display: grid; gap: 14px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 620px) { .table { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .table { grid-template-columns: 1fr 1fr 1fr; } }
+.cat { background: var(--paper); color: var(--ink); border-radius: var(--r); padding: 16px 16px 12px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.8); color-scheme: light; min-width: 0; }
+.cat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line); }
+.cat-head h3 { font-family: var(--body); font-weight: 700; font-size: 17px; }
+.plates { display: flex; gap: 4px; align-items: center; flex: none; }
+.plate { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line); }
+.plate.on { background: var(--pine); box-shadow: inset 0 0 0 2px var(--pine), 0 0 0 2px var(--pine-soft); }
+.plate.extra { background: var(--glow); box-shadow: inset 0 0 0 2px #e0a44a; }
+.cat-status { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pine); margin-left: 6px; }
+.dishes { list-style: none; margin: 0; padding: 0; }
+.dish { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--paper-2); }
+.dish:last-child { border-bottom: 0; }
+.dish-name { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.dish-who { font-family: var(--hand); font-size: 22px; line-height: 1.05; color: var(--berry-deep); overflow-wrap: anywhere; min-width: 0; }
+.dish-who .ppl { font-family: var(--body); font-size: 13px; color: var(--ink-dim); margin-left: 6px; white-space: nowrap; }
+.dish-note { grid-column: 1 / -1; font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
+.dish-acts { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; }
+.mini { appearance: none; border: 0; background: var(--paper-2); color: var(--ink); border-radius: 8px; padding: 6px 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.mini:hover { background: var(--line); }
+.mini.danger { color: var(--berry-deep); }
+.open-slot { appearance: none; width: 100%; text-align: left; background: none; border: 1.5px dashed var(--line); border-radius: 10px; padding: 9px 12px; margin-top: 8px; color: var(--ink-dim); cursor: pointer; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.open-slot:hover { border-color: var(--berry); color: var(--ink); }
+.open-slot strong { color: var(--ink); }
+.open-slot b { color: var(--berry-deep); font-weight: 700; white-space: nowrap; }
+.dish.fresh { animation: land .7s cubic-bezier(.2,1.4,.4,1); }
+@keyframes land { 0% { transform: translateY(-14px) rotate(-2deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.dish.fresh .dish-name { background: linear-gradient(transparent 60%, rgba(255,197,110,.55) 0); }
+.loading { color: var(--frost-dim); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* ---------- form card ---------- */
+.card { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 20px; color-scheme: light; box-shadow: 0 20px 50px -24px rgba(0,0,0,.9); }
+@media (min-width: 620px) { .card { padding: 26px 28px; } }
+.split { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; align-items: start; } }
+.card h2 { color: var(--ink); }
+.card .lede { color: var(--ink-dim); margin: 6px 0 16px; max-width: 46ch; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field > label, .legend { font-weight: 700; font-size: 15px; }
+.opt { font-weight: 500; color: var(--ink-dim); font-size: 13px; }
+input[type=text], input[type=number] { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
+input[type=text]:focus, input[type=number]:focus { border-color: var(--berry); outline: none; box-shadow: 0 0 0 3px rgba(201,58,78,.18); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; padding: 7px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.chip span small { font-weight: 500; color: var(--ink-dim); }
+.chip input:checked + span { background: var(--ink); color: var(--paper); box-shadow: none; }
+.chip input:checked + span small { color: var(--paper-2); }
+.chip input:focus-visible + span { outline: 3px solid var(--berry); outline-offset: 2px; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; overflow: hidden; width: max-content; }
+.stepper button { appearance: none; border: 0; background: none; width: 44px; height: 44px; font-size: 22px; cursor: pointer; color: var(--ink); }
+.stepper button:hover { background: var(--paper-2); }
+.stepper output { min-width: 3.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.warn { font-size: 14px; color: #7a4d00; background: #fff1d6; border-radius: 10px; padding: 9px 12px; }
+.err { font-size: 14px; color: var(--berry-deep); font-weight: 600; }
+.form-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+.linkish { appearance: none; background: none; border: 0; color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 4px; font-size: 14px; }
+.mine { margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed var(--line); }
+.mine h3 { font-size: 15px; font-weight: 700; font-family: var(--body); margin-bottom: 4px; }
+
+/* ---------- meat fund ---------- */
+.fund { position: relative; overflow: hidden; }
+.fund .tag { font-family: var(--hand); font-size: 24px; color: var(--berry-deep); transform: rotate(-2deg); display: inline-block; }
+.meter { margin: 6px 0 4px; }
+.meter-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+.meter-big { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--ink); }
+.meter-goal { color: var(--ink-dim); font-weight: 600; }
+.bar { height: 18px; border-radius: 999px; background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; margin-top: 10px; }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 10px, #e4596b 10px 20px); }
+.bar-fill.done { background: repeating-linear-gradient(-45deg, var(--pine) 0 10px, #3d8562 10px 20px); }
+.meter-sub { font-size: 14px; color: var(--ink-dim); margin-top: 8px; }
+.amts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.amts .chip span { font-size: 16px; padding: 9px 16px; font-variant-numeric: tabular-nums; }
+.other-amt { width: 110px !important; }
+.handle { font-size: 14px; color: var(--ink-dim); margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.handle code { font-family: var(--body); font-weight: 700; color: var(--ink); background: var(--paper-2); padding: 3px 8px; border-radius: 6px; }
+.step2 { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--pine-soft); }
+.step2 p { margin: 0 0 10px; font-weight: 600; }
+.step2-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.step2-row input { flex: 1 1 160px; }
+.btn-pine { background: var(--pine); color: #fff; }
+.btn-pine:hover { background: #255a42; }
+.small-print { font-size: 13px; color: var(--ink-dim); margin-top: 12px; }
+.covered { font-family: var(--display); color: var(--pine); font-size: 22px; margin-top: 8px; }
+
+/* ---------- misc ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 20; box-shadow: 0 12px 30px -10px rgba(0,0,0,.7); transition: transform .35s cubic-bezier(.2,1.3,.4,1); max-width: calc(100% - 32px); text-align: center; }
+.toast.show { transform: translate(-50%, 0); }
+.toast.bad { background: var(--berry-deep); color: #fff; }
+.host-bar { background: var(--glow); color: var(--ink); font-weight: 700; text-align: center; padding: 8px 16px; font-size: 14px; position: relative; z-index: 2; }
+footer { position: relative; z-index: 1; padding-block: 28px 40px; color: var(--frost-dim); font-size: 14px; text-align: center; }
+footer button { color: var(--frost-dim); }
+.burst { position: fixed; pointer-events: none; z-index: 30; font-size: 18px; color: var(--glow); will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="hostBar" class="host-bar" hidden>Host view · you can remove any entry · <a href="./">leave host view</a></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <svg class="scene" id="scene" viewBox="0 0 400 230" role="img" aria-label="The Sanders' house at night, windows lit, lights on the roof, snow on the ground">
+      <defs>
+        <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffc56e" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#ffc56e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9f1f6"/><stop offset="1" stop-color="#b9cbd8"/>
+        </linearGradient>
+      </defs>
+      <g fill="#e4edf3" id="stars"></g>
+      <!-- trees, back -->
+      <g fill="#1d4434">
+        <path d="M36 190 62 120 88 190z"/><path d="M42 160 62 104 82 160z"/><path d="M48 132 62 88 76 132z"/>
+        <path d="M318 196 348 112 378 196z"/><path d="M325 160 348 96 371 160z"/><path d="M332 128 348 82 364 128z"/>
+      </g>
+      <g fill="#e4edf3" opacity=".9">
+        <path d="M48 132 62 88 76 132 70 127 62 132 55 126z"/><path d="M332 128 348 82 364 128 357 122 348 128 340 121z"/>
+      </g>
+      <!-- house -->
+      <rect x="292" y="54" width="18" height="40" fill="#22364a"/>
+      <rect x="289" y="50" width="24" height="8" rx="2" fill="#e4edf3"/>
+      <rect x="128" y="112" width="160" height="88" fill="#22364a"/>
+      <path d="M114 116 208 50 302 116z" fill="#18283a"/>
+      <path d="M114 116 208 50 302 116 294 116 208 58 122 116z" fill="#e4edf3"/>
+      <circle cx="208" cy="90" r="30" fill="url(#winGlow)"/>
+      <circle cx="208" cy="90" r="11" class="win" fill="#ffc56e"/>
+      <path d="M197 90h22M208 79v22" stroke="#18283a" stroke-width="2.5"/>
+      <g class="win">
+        <circle cx="160" cy="145" r="34" fill="url(#winGlow)"/>
+        <circle cx="256" cy="145" r="34" fill="url(#winGlow)"/>
+        <rect x="142" y="128" width="36" height="34" rx="2" fill="#ffc56e"/>
+        <rect x="238" y="128" width="36" height="34" rx="2" fill="#ffc56e"/>
+      </g>
+      <path d="M160 128v34M142 145h36M256 128v34M238 145h36" stroke="#22364a" stroke-width="3"/>
+      <!-- people silhouettes in the windows -->
+      <g fill="#c98a3e" opacity=".55">
+        <circle cx="151" cy="150" r="4"/><path d="M144 162c0-6 3-8 7-8s7 2 7 8z"/>
+        <circle cx="266" cy="149" r="4.5"/><path d="M258 162c0-7 4-9 8-9s8 2 8 9z"/>
+        <circle cx="249" cy="152" r="3.5"/><path d="M243 162c0-5 3-7 6-7s6 2 6 7z"/>
+      </g>
+      <rect x="194" y="140" width="28" height="60" rx="3" fill="#7a2531"/>
+      <circle cx="208" cy="158" r="8.5" fill="none" stroke="#2f6b4f" stroke-width="5"/>
+      <circle cx="208" cy="151" r="2" fill="#c93a4e"/>
+      <circle cx="216" cy="172" r="1.6" fill="#ffc56e"/>
+      <rect x="186" y="198" width="44" height="5" rx="2" fill="#c3d2dd"/>
+      <g id="bulbs"></g>
+      <!-- ground -->
+      <path d="M0 196C60 186 120 202 200 198S330 184 400 194V230H0z" fill="url(#ground)"/>
+      <path d="M196 203c4 8 2 18-6 27h36c-8-9-10-19-6-27z" fill="#d3e0e9"/>
+    </svg>
+
+    <div>
+      <div class="eyebrow" id="group">Campbell's Life Group</div>
+      <h1 id="title">Christmas at the Sanders'</h1>
+      <ul class="facts">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="when">Tuesday, December 8 · 6:30 PM</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span id="where">The Sanders' house</span></li>
+      </ul>
+      <div class="countdown" id="countdown"></div>
+      <div class="ctas">
+        <a class="btn btn-berry" href="#bring">Bring a side</a>
+        <a class="btn btn-ghost" href="#meat">Chip in for the meat</a>
+      </div>
+      <div class="cal"><span>Add to calendar:</span> <a id="icsLink" href="#" download="christmas-at-the-sanders.ics">Apple / Outlook</a> <a id="gcalLink" href="#" target="_blank" rel="noopener">Google</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="table" aria-labelledby="tableHead">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tableHead">The table so far</h2>
+        <div class="summary" id="summary" aria-live="polite"><span class="loading">Setting the table…</span></div>
+      </div>
+      <div class="needed" id="needed"></div>
+      <div class="table" id="cats"></div>
+    </div>
+  </section>
+
+  <section aria-label="Sign up">
+    <div class="wrap split">
+      <form class="card" id="bring" novalidate>
+        <h2 id="formHead">Bring a side</h2>
+        <p class="lede" id="formLede">Pick something, and it shows up on the table for everyone right away.</p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name" maxlength="40" placeholder="e.g. Rachel M." required>
+        </div>
+        <div class="field">
+          <label for="dish">What are you bringing?</label>
+          <input type="text" id="dish" maxlength="60" placeholder="e.g. Sweet potato casserole" autocomplete="off" required>
+          <div class="warn" id="dupWarn" hidden></div>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="catLegend">
+          <div class="legend" id="catLegend">Which kind?</div>
+          <div class="chips" id="catChips"></div>
+        </div>
+        <div class="field">
+          <div class="legend" id="pplLegend">How many are coming with you? <span class="opt">including you</span></div>
+          <div class="stepper" role="group" aria-labelledby="pplLegend">
+            <button type="button" id="pplMinus" aria-label="One fewer">−</button>
+            <output id="ppl" aria-live="polite">1</output>
+            <button type="button" id="pplPlus" aria-label="One more">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Anything to know? <span class="opt">optional</span></label>
+          <input type="text" id="note" maxlength="80" placeholder="e.g. gluten-free, needs an outlet">
+        </div>
+        <div class="err" id="formErr" role="alert" hidden></div>
+        <div class="form-foot">
+          <button class="btn btn-berry" type="submit" id="submitBtn">Put it on the table</button>
+          <button class="linkish" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        </div>
+        <div class="mine" id="mine" hidden>
+          <h3>Your sign-ups on this phone</h3>
+          <ul class="dishes" id="mineList"></ul>
+        </div>
+      </form>
+
+      <div class="card fund" id="meat">
+        <span class="tag">the main event</span>
+        <h2>Chip in for the meat</h2>
+        <p class="lede">We're picking up catered meat for everyone. Send what you can on Venmo, then add it to the tally so we know how close we are.</p>
+        <div class="meter" aria-live="polite">
+          <div class="meter-nums"><span class="meter-big" id="raised">$0</span><span class="meter-goal" id="goal">of $350</span></div>
+          <div class="bar" role="progressbar" aria-labelledby="raised" aria-valuemin="0" id="bar"><div class="bar-fill" id="barFill"></div></div>
+          <div class="meter-sub" id="chipSub">Be the first to chip in.</div>
+          <div class="covered" id="covered" hidden>The meat is covered. Thank you!</div>
+        </div>
+        <div class="amts" role="radiogroup" aria-label="Amount" id="amts"></div>
+        <a class="btn btn-berry" id="venmoBtn" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+        <div class="handle" id="handleRow"></div>
+        <div class="step2" id="step2" hidden>
+          <p id="step2Text">Sent it? Add it to the tally.</p>
+          <div class="step2-row">
+            <label class="sr" for="chipName">Your name</label>
+            <input type="text" id="chipName" maxlength="40" placeholder="Your name" autocomplete="name">
+            <button class="btn btn-pine" type="button" id="logBtn">Add to the tally</button>
+          </div>
+          <div class="err" id="chipErr" role="alert" hidden></div>
+          <button class="linkish" type="button" id="notYet">Not yet</button>
+        </div>
+        <ul class="dishes" id="chipMine"></ul>
+        <p class="small-print">The tally adds up what people say they sent, so it can be a little behind Venmo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="foot">Made for the Campbell's Life Group. Sign-ups are saved for everyone.</div>
+    <button class="linkish" type="button" id="copyNeeded">Copy what's still needed (for the group text)</button>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { parseEvent, applyEvent, loadState, emptyState, parseNdjson, normDish, venmoLink, isPlaceholderHandle, LIMITS } from './reducer.js';
+
+const $ = (id) => document.getElementById(id);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const sandbox = /^[a-z0-9]{4,20}$/.test(params.get('sandbox') || '') ? params.get('sandbox') : null;
+let host = location.hash === '#host';
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
+
+// ---------- state ----------
+let config, state = emptyState(), loaded = false;
+const fresh = new Set();
+let mine = new Set(store.get('clg-mine', []));
+const saveMine = () => store.set('clg-mine', [...mine]);
+
+async function boot() {
+  config = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.json());
+  if (sandbox) { config.topic = 'clg-sandbox-' + sandbox; document.title = '[sandbox] ' + document.title; }
+  setupStatic();
+  render();
+  const timer = setTimeout(() => { if (!loaded) $('summary').textContent = "Still loading the list… if this stays, check your connection and refresh."; }, 10000);
+  await refresh();
+  clearTimeout(timer);
+  loaded = true;
+  render();
+  listen();
+}
+
+async function fetchSnapshot() {
+  if (sandbox) return emptyState();
+  const urls = [`https://raw.githubusercontent.com/${config.repo}/main/data/state.json?t=${Date.now()}`, `data/state.json?t=${Date.now()}`];
+  for (const u of urls) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) return loadState(await r.json()); } catch {}
+  }
+  return emptyState();
+}
+
+async function refresh() {
+  const [snap, recent] = await Promise.all([
+    fetchSnapshot(),
+    fetch(`https://ntfy.sh/${config.topic}/json?poll=1&since=all`).then((r) => (r.ok ? r.text() : '')).catch(() => ''),
+  ]);
+  // merge: whatever is newest per id wins, wherever it came from
+  for (const [id, it] of Object.entries(state.items)) applyEvent(snap, { id, ...it, k: it.del ? 'del' : it.k });
+  for (const msg of parseNdjson(recent)) applyEvent(snap, parseEvent(msg));
+  state = snap;
+}
+
+let es;
+function listen() {
+  try {
+    es = new EventSource(`https://ntfy.sh/${config.topic}/sse`);
+    es.onmessage = (e) => {
+      let msg; try { msg = JSON.parse(e.data); } catch { return; }
+      const ev = parseEvent(msg);
+      if (ev && applyEvent(state, ev)) { if (ev.k === 'dish') fresh.add(ev.id); render(); }
+    };
+    es.onerror = () => {}; // EventSource reconnects by itself
+  } catch {}
+  document.addEventListener('visibilitychange', async () => { if (!document.hidden) { await refresh(); render(); } });
+}
+
+async function publish(body) {
+  const r = await fetch(`https://ntfy.sh/${config.topic}`, { method: 'POST', body: JSON.stringify({ v: 1, at: Date.now(), ...body }) });
+  if (!r.ok) throw new Error(r.status === 429 ? 'Too many tries from this connection. Wait a minute and try again.' : `The save didn't go through (error ${r.status}). Try again.`);
+  const msg = await r.json();
+  const ev = parseEvent(msg);
+  if (!ev) throw new Error("That didn't save. Check the fields and try again.");
+  applyEvent(state, ev);
+  return ev;
+}
+
+const live = (k) => Object.entries(state.items).filter(([, it]) => !it.del && it.k === k).map(([id, it]) => ({ id, ...it })).sort((a, b) => (a.c || a.t * 1000) - (b.c || b.t * 1000) || (a.mid < b.mid ? -1 : 1));
+
+// ---------- static bits ----------
+function setupStatic() {
+  $('group').textContent = config.group;
+  const start = new Date(config.start), end = new Date(config.end);
+  $('when').textContent = start.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' + start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  $('where').textContent = config.address ? `${config.place}, ${config.address}` : config.place;
+  // countdown
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const day = new Date(start); day.setHours(0, 0, 0, 0);
+  const days = Math.round((day - today) / 864e5);
+  $('countdown').textContent = days > 1 ? `${days} days to go!` : days === 1 ? 'Tomorrow night!' : days === 0 ? (new Date() < end ? 'Tonight!' : 'Thanks for coming!') : 'Merry Christmas! Thanks for coming.';
+  if (days === 0) document.body.classList.add('party');
+  // calendar
+  const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const loc = config.address ? `${config.place}, ${config.address}` : config.place;
+  const desc = `${config.group} Christmas party. Sign up for a side: ${location.href.split('#')[0]}`;
+  const esc = (s) => s.replace(/[\\,;]/g, (m) => '\\' + m);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//clg//xmas//EN', 'BEGIN:VEVENT', `UID:clg-xmas-${z(start)}@life-group`, `DTSTAMP:${z(new Date())}`,
+    `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${esc(config.title)}`, `LOCATION:${esc(loc)}`, `DESCRIPTION:${esc(desc)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  $('icsLink').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  $('gcalLink').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: config.title, dates: `${z(start)}/${z(end)}`, location: loc, details: desc });
+  // roof lights + stars
+  const bulbs = $('bulbs'), colors = ['#ffc56e', '#c93a4e', '#6fbf8f', '#7fb6e6', '#f4f0e6'];
+  const along = (x1, y1, x2, y2, n, off) => { for (let i = 0; i <= n; i++) { const t = i / n; const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t + 3 + (i % 2) * 2;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 2.6);
+    c.setAttribute('fill', colors[(i + off) % colors.length]); c.setAttribute('class', 'bulb'); c.style.animationDelay = `${((i * 0.37 + off) % 2.4).toFixed(2)}s`; bulbs.append(c); } };
+  along(120, 116, 208, 54, 11, 0); along(208, 54, 296, 116, 11, 3);
+  const stars = $('stars');
+  for (let i = 0; i < 26; i++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', ((i * 97) % 400)); c.setAttribute('cy', ((i * 53) % 80) + 4); c.setAttribute('r', i % 5 === 0 ? 1.4 : .8); c.setAttribute('opacity', .4 + (i % 3) * .2); stars.append(c); }
+  // category chips
+  const chips = $('catChips');
+  for (const c of [...config.categories, { id: 'other', label: 'Something else' }]) {
+    chips.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'cat', value: c.id, id: 'cat-' + c.id }), h('span', { 'data-cat': c.id }, c.label)));
+  }
+  // amounts
+  const amts = $('amts');
+  for (const a of [10, 20, 30, 50]) amts.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'amt', value: a, id: 'amt-' + a, checked: a === 20 }), h('span', {}, money(a))));
+  amts.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'amt', value: 'other', id: 'amt-other' }), h('span', {}, 'Other')));
+  amts.append(h('input', { type: 'number', id: 'amtOther', class: 'other-amt', min: 1, max: LIMITS.amount, step: 1, inputmode: 'numeric', placeholder: '$', 'aria-label': 'Other amount in dollars', hidden: true }));
+  if (host) $('hostBar').hidden = false;
+}
+
+// ---------- render ----------
+function render() {
+  const dishes = live('dish'), chips = live('chip');
+  const byCat = new Map(config.categories.map((c) => [c.id, []]));
+  byCat.set('other', []);
+  for (const d of dishes) (byCat.get(d.cat) || byCat.get('other')).push(d);
+
+  // summary
+  const open = config.categories.reduce((s, c) => s + Math.max(0, c.need - byCat.get(c.id).length), 0);
+  const people = dishes.reduce((s, d) => s + d.n, 0);
+  const sum = $('summary'); sum.textContent = '';
+  if (!loaded) sum.append(h('span', { class: 'loading' }, 'Setting the table…'));
+  else sum.append(h('b', {}, dishes.length), dishes.length === 1 ? ' dish' : ' dishes', ' · ', h('b', {}, open), open === 1 ? ' spot open' : ' spots open', ' · ', h('b', {}, people), people === 1 ? ' person coming' : ' people coming');
+
+  // still needed pills
+  const need = $('needed'); need.textContent = '';
+  const short = config.categories.filter((c) => byCat.get(c.id).length < c.need);
+  if (loaded && short.length) {
+    need.append(h('span', { class: 'needed-label' }, 'Still needed:'));
+    for (const c of short) need.append(h('button', { class: 'pill', type: 'button', onclick: () => startWith(c.id) }, c.label + ' ', h('span', { class: 'n' }, `×${c.need - byCat.get(c.id).length}`)));
+  } else if (loaded) need.append(h('span', { class: 'needed-label' }, 'Every spot is covered. Extras are always welcome!'));
+
+  // category cards
+  const cats = $('cats'); cats.textContent = '';
+  const list = [...config.categories];
+  if (byCat.get('other').length) list.push({ id: 'other', label: 'Something else', need: 0 });
+  for (const c of list) {
+    const ds = byCat.get(c.id);
+    const plates = h('div', { class: 'plates', 'aria-label': `${Math.min(ds.length, c.need)} of ${c.need} covered` });
+    for (let i = 0; i < Math.max(c.need, ds.length); i++) plates.append(h('span', { class: 'plate' + (i < ds.length ? (i < c.need ? ' on' : ' extra') : '') }));
+    const full = c.need > 0 && ds.length >= c.need;
+    const card = h('div', { class: 'cat', id: 'c-' + c.id },
+      h('div', { class: 'cat-head' }, h('h3', {}, c.label, full ? h('span', { class: 'cat-status' }, 'covered') : null), c.need ? plates : null),
+      h('ul', { class: 'dishes' }, ds.map((d) => dishRow(d))));
+    const left = c.need - ds.length;
+    if (left > 0) card.append(h('button', { class: 'open-slot', type: 'button', onclick: () => startWith(c.id) },
+      h('span', {}, h('strong', {}, `${left} more needed`), c.examples ? ` · like ${c.examples}` : ''), h('b', {}, 'Bring one')));
+    if (full) card.append(h('button', { class: 'open-slot', type: 'button', onclick: () => startWith(c.id) }, h('span', {}, 'Extras welcome'), h('b', {}, 'Add one')));
+    cats.append(card);
+  }
+  fresh.clear();
+
+  // my sign-ups
+  const myDishes = dishes.filter((d) => mine.has(d.id));
+  $('mine').hidden = !myDishes.length;
+  $('mineList').replaceChildren(...myDishes.map((d) => dishRow(d, true)));
+  for (const c of config.categories) {
+    const span = document.querySelector(`[data-cat="${c.id}"]`); if (!span) continue;
+    const left = c.need - byCat.get(c.id).length;
+    span.replaceChildren(c.label + ' ', h('small', {}, left > 0 ? `${left} open` : 'covered'));
+  }
+  checkDup();
+
+  // meat fund
+  const raised = chips.reduce((s, c) => s + c.amt, 0), goal = Number(config.goal) || 0;
+  $('raised').textContent = money(raised);
+  $('goal').textContent = goal ? `of ${money(goal)}` : 'raised';
+  const pct = goal ? Math.min(100, (raised / goal) * 100) : 0;
+  $('barFill').style.width = pct + '%';
+  $('barFill').classList.toggle('done', goal > 0 && raised >= goal);
+  $('bar').setAttribute('aria-valuemax', goal || 1); $('bar').setAttribute('aria-valuenow', raised);
+  $('bar').hidden = !goal;
+  $('covered').hidden = !(goal && raised >= goal);
+  const nPeople = new Set(chips.map((c) => c.name.toLowerCase())).size;
+  $('chipSub').textContent = !loaded ? 'Counting…' : chips.length ? `${nPeople} ${nPeople === 1 ? 'person has' : 'people have'} chipped in${goal && raised < goal ? ` · ${money(goal - raised)} to go` : ''}` : 'Be the first to chip in.';
+  const myChips = chips.filter((c) => mine.has(c.id) || host);
+  $('chipMine').replaceChildren(...myChips.map((c) => h('li', { class: 'dish' },
+    h('div', { class: 'dish-name' }, `${money(c.amt)} from ${c.name}`),
+    h('div', { class: 'dish-acts' }, h('button', { class: 'mini danger', type: 'button', 'data-rid': c.id, onclick: () => remove(c.id, `${money(c.amt)} from ${c.name}`) }, 'Remove')))));
+  updateVenmo();
+}
+
+function dishRow(d, compact) {
+  const canEdit = mine.has(d.id);
+  const acts = (canEdit || host) ? h('div', { class: 'dish-acts' },
+    canEdit ? h('button', { class: 'mini', type: 'button', onclick: () => edit(d) , 'aria-label': `Edit ${d.dish}` }, 'Edit') : null,
+    h('button', { class: 'mini danger', type: 'button', 'data-rid': d.id, onclick: () => remove(d.id, d.dish), 'aria-label': `Remove ${d.dish}` }, 'Remove')) : null;
+  return h('li', { class: 'dish' + (fresh.has(d.id) && !compact ? ' fresh' : '') },
+    h('div', { class: 'dish-name' }, d.dish),
+    acts,
+    h('div', { class: 'dish-who' }, d.name, d.n > 1 ? h('span', { class: 'ppl' }, `party of ${d.n}`) : null),
+    d.note ? h('div', { class: 'dish-note' }, d.note) : null);
+}
+
+// ---------- form ----------
+let ppl = 1, editing = null, dupOk = false;
+const setPpl = (n) => { ppl = Math.max(1, Math.min(LIMITS.people, n)); $('ppl').textContent = ppl; };
+$('pplMinus').onclick = () => setPpl(ppl - 1);
+$('pplPlus').onclick = () => setPpl(ppl + 1);
+const savedName = store.get('clg-name', '');
+$('name').value = savedName; $('chipName').value = savedName;
+
+const GUESS = [
+  ['dessert', /pie|cake|cookie|brownie|dessert|fudge|cobbler|pudding|cupcake|cheesecake|bar(s)?\b|candy|trifle|tart|crisp/],
+  ['drink', /cider|punch|tea|coffee|soda|lemonade|cocoa|chocolate milk|eggnog|juice|water|drink|sparkling/],
+  ['goods', /plate|cup|napkin|fork|utensil|ice\b|foil|silverware|cutlery|tablecloth/],
+  ['bread', /roll|bread|biscuit|cornbread|croissant|bun|focaccia/],
+  ['salad', /salad|slaw/],
+  ['starch', /potato|mac|stuffing|dressing|rice|pasta|noodle|casserole|yam|scalloped|gratin|grits|corn pudding/],
+  ['veg', /bean|carrot|broccoli|brussels|sprout|asparagus|squash|corn|veg|peas|cauliflower|spinach|beet/],
+  ['app', /dip|cheese|chip|cracker|egg|meatball|wing|app|charcuterie|tray|platter|bruschetta|olive|nuts|salsa|queso|pinwheel/],
+];
+let catTouched = false;
+$('dish').addEventListener('input', () => {
+  dupOk = false; setSubmitLabel();
+  if (!catTouched) { const g = GUESS.find(([, re]) => re.test($('dish').value.toLowerCase())); if (g) pickCat(g[0], false); }
+  checkDup();
+});
+$('catChips').addEventListener('change', () => { catTouched = true; });
+function pickCat(id, touch = true) { const el = $('cat-' + id); if (el) el.checked = true; if (touch) catTouched = true; }
+function startWith(catId) {
+  pickCat(catId);
+  $('bring').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => ($('name').value ? $('dish') : $('name')).focus({ preventScroll: true }), reduceMotion ? 0 : 450);
+}
+function dupOf(text) {
+  const n = normDish(text); if (n.length < 3) return null;
+  return live('dish').find((d) => d.id !== editing?.id && (normDish(d.dish) === n || (n.length >= 5 && normDish(d.dish).includes(n)) || (normDish(d.dish).length >= 5 && n.includes(normDish(d.dish)))));
+}
+function checkDup() {
+  const d = dupOf($('dish').value), w = $('dupWarn');
+  if (!d) { w.hidden = true; return null; }
+  w.hidden = false; w.textContent = `Heads up: ${d.name} is already bringing ${d.dish}. A different dish might be better, but doubles are fine too.`;
+  return d;
+}
+function setSubmitLabel() { $('submitBtn').textContent = editing ? 'Save changes' : dupOk ? 'Yes, bring it anyway' : 'Put it on the table'; }
+function formError(msg, focusId) { const e = $('formErr'); e.textContent = msg; e.hidden = !msg; if (focusId) $(focusId).focus(); }
+
+$('bring').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formError('');
+  const name = $('name').value.replace(/\s+/g, ' ').trim(), dish = $('dish').value.replace(/\s+/g, ' ').trim(), note = $('note').value.trim();
+  if (!name) return formError('Add your name so people know who is bringing it.', 'name');
+  if (!dish) return formError('Say what you are bringing.', 'dish');
+  const cat = document.querySelector('input[name=cat]:checked')?.value;
+  if (!cat) return formError('Pick which kind it is.', 'cat-' + config.categories[0].id);
+  if (!editing && checkDup() && !dupOk) { dupOk = true; setSubmitLabel(); $('submitBtn').focus(); return; }
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const id = editing?.id || newId();
+    await publish({ k: 'dish', id, name, dish, cat, n: ppl, note, c: editing?.c || Date.now() });
+    mine.add(id); saveMine(); store.set('clg-name', name); $('chipName').value ||= name;
+    fresh.add(id);
+    const wasEdit = !!editing;
+    resetForm();
+    render();
+    toast(wasEdit ? 'Saved your changes.' : `Thanks, ${name.split(' ')[0]}! ${dish} is on the table.`);
+    celebrate(btn);
+    if (!wasEdit) setTimeout(() => document.getElementById('c-' + cat)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 300);
+  } catch (err) { formError(err.message || 'Something went wrong. Try again.'); }
+  finally { btn.disabled = false; setSubmitLabel(); }
+});
+function resetForm() {
+  editing = null; dupOk = false; catTouched = false;
+  $('dish').value = ''; $('note').value = ''; setPpl(1);
+  document.querySelectorAll('input[name=cat]').forEach((r) => (r.checked = false));
+  $('formHead').textContent = 'Bring a side'; $('cancelEdit').hidden = true; $('dupWarn').hidden = true; setSubmitLabel();
+}
+function edit(d) {
+  editing = d; dupOk = false;
+  $('name').value = d.name; $('dish').value = d.dish; $('note').value = d.note || ''; setPpl(d.n); pickCat(d.cat in Object.fromEntries(config.categories.map((c) => [c.id, 1])) ? d.cat : 'other');
+  $('formHead').textContent = 'Change your dish'; $('cancelEdit').hidden = false; setSubmitLabel(); formError('');
+  $('bring').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); $('dish').focus({ preventScroll: true });
+}
+$('cancelEdit').onclick = resetForm;
+
+const pendingRemove = new Map();
+async function remove(id, label) {
+  // two taps to remove (no confirm dialogs)
+  if (!pendingRemove.has(id)) {
+    pendingRemove.set(id, setTimeout(() => { pendingRemove.delete(id); render(); }, 4000));
+    document.querySelectorAll('.mini.danger').forEach((b) => { if (b.dataset.rid === id) b.textContent = 'Tap again'; });
+    toast(`Tap Remove again to take off ${label}.`);
+    return;
+  }
+  clearTimeout(pendingRemove.get(id)); pendingRemove.delete(id);
+  try { await publish({ k: 'del', id }); if (editing?.id === id) resetForm(); render(); toast(`Removed ${label}.`); }
+  catch (err) { toast(err.message, true); }
+}
+
+// ---------- venmo ----------
+let chosenAmt = 20;
+$('amts').addEventListener('change', (e) => {
+  if (e.target.name === 'amt') {
+    const other = e.target.value === 'other';
+    $('amtOther').hidden = !other;
+    if (other) $('amtOther').focus();
+    chosenAmt = other ? parseInt($('amtOther').value, 10) || 0 : Number(e.target.value);
+  } else if (e.target.id === 'amtOther') chosenAmt = parseInt(e.target.value, 10) || 0;
+  updateVenmo();
+});
+$('amts').addEventListener('input', (e) => { if (e.target.id === 'amtOther') { chosenAmt = parseInt(e.target.value, 10) || 0; updateVenmo(); } });
+function updateVenmo() {
+  const btn = $('venmoBtn'), row = $('handleRow');
+  if (isPlaceholderHandle(config.venmo)) {
+    btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Venmo link coming soon';
+    row.textContent = 'The Venmo name is being added. Check back soon.'; return;
+  }
+  const amt = chosenAmt >= 1 && chosenAmt <= LIMITS.amount ? chosenAmt : 0;
+  btn.href = venmoLink(config.venmo, amt, config.meatNote); btn.removeAttribute('aria-disabled');
+  btn.textContent = amt ? `Pay ${money(amt)} on Venmo` : 'Open Venmo';
+  const handle = '@' + config.venmo.replace(/^@/, '');
+  if (!row.dataset.h) {
+    row.dataset.h = 1; row.textContent = '';
+    row.append('Venmo: ', h('code', {}, handle), h('button', { class: 'mini', type: 'button', onclick: async (e) => {
+      try { await navigator.clipboard.writeText(handle); e.target.textContent = 'Copied'; } catch { e.target.textContent = handle; }
+      setTimeout(() => (e.target.textContent = 'Copy'), 1800); } }, 'Copy'));
+  }
+}
+$('venmoBtn').addEventListener('click', (e) => {
+  if ($('venmoBtn').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+  setTimeout(() => {
+    $('step2').hidden = false;
+    $('step2Text').textContent = chosenAmt ? `Sent ${money(chosenAmt)}? Add it to the tally.` : 'Sent it? Add it to the tally.';
+    $('logBtn').textContent = chosenAmt ? `Add ${money(chosenAmt)}` : 'Add to the tally';
+  }, 400);
+});
+$('notYet').onclick = () => { $('step2').hidden = true; };
+$('logBtn').onclick = async () => {
+  const name = $('chipName').value.replace(/\s+/g, ' ').trim(), err = $('chipErr');
+  err.hidden = true;
+  if (!name) { err.textContent = 'Add your name first.'; err.hidden = false; $('chipName').focus(); return; }
+  if (!(chosenAmt >= 1 && chosenAmt <= LIMITS.amount)) { err.textContent = `Pick an amount from $1 to ${money(LIMITS.amount)}.`; err.hidden = false; return; }
+  const btn = $('logBtn'); btn.disabled = true;
+  try {
+    const id = newId();
+    await publish({ k: 'chip', id, name, amt: chosenAmt, c: Date.now() });
+    mine.add(id); saveMine(); store.set('clg-name', name); $('name').value ||= name;
+    $('step2').hidden = true; render(); celebrate(btn); toast(`Thank you, ${name.split(' ')[0]}! Added ${money(chosenAmt)}.`);
+  } catch (e) { err.textContent = e.message; err.hidden = false; }
+  finally { btn.disabled = false; }
+};
+
+// ---------- copy what's needed ----------
+$('copyNeeded').onclick = async (e) => {
+  const dishes = live('dish');
+  const lines = [`${config.title}: ${$('when').textContent}`, 'Still needed:'];
+  for (const c of config.categories) { const left = c.need - dishes.filter((d) => d.cat === c.id).length; if (left > 0) lines.push(`• ${c.label} ×${left}`); }
+  if (lines.length === 2) lines.push('• Nothing! Every spot is covered.');
+  lines.push(`Sign up: ${location.href.split('#')[0].split('?')[0]}`);
+  const text = lines.join('\n');
+  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into the group text.'); }
+  catch { toast('Copying is blocked here. Long-press to copy the link instead.', true); }
+};
+
+// ---------- little delights ----------
+let toastT;
+function toast(msg, bad) { const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200); }
+function celebrate(el) {
+  document.body.classList.add('party'); setTimeout(() => document.body.classList.remove('party'), 2200);
+  if (reduceMotion || !el) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const glyphs = ['✦', '✧', '❄', '★'];
+  for (let i = 0; i < 16; i++) {
+    const s = h('span', { class: 'burst', 'aria-hidden': 'true' }, glyphs[i % glyphs.length]);
+    s.style.left = cx + 'px'; s.style.top = cy + 'px';
+    if (i % 3 === 1) s.style.color = '#e4596b'; if (i % 3 === 2) s.style.color = '#e4edf3';
+    document.body.append(s);
+    const a = (i / 16) * Math.PI * 2, d = 60 + Math.random() * 60;
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 20}px)) scale(1.1) rotate(${a * 60}deg)`, opacity: 0 }],
+      { duration: 900 + Math.random() * 300, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+window.addEventListener('hashchange', () => { const was = host; host = location.hash === '#host'; if (host !== was) { $('hostBar').hidden = !host; render(); } });
+
+// snow
+(function snow() {
+  const c = $('snow'), ctx = c.getContext('2d'); if (!ctx) return;
+  let w, hgt, flakes = [], dpr = Math.min(2, devicePixelRatio || 1), run = true;
+  const size = () => { w = c.width = innerWidth * dpr; hgt = c.height = innerHeight * dpr; };
+  size(); addEventListener('resize', size);
+  const count = reduceMotion ? 0 : Math.round(Math.min(70, innerWidth / 14));
+  for (let i = 0; i < count; i++) flakes.push({ x: Math.random() * w, y: Math.random() * hgt, r: (Math.random() * 1.8 + .6) * dpr, s: Math.random() * .5 + .25, d: Math.random() * Math.PI * 2 });
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) requestAnimationFrame(tick); });
+  function tick() {
+    if (!run) return;
+    ctx.clearRect(0, 0, w, hgt); ctx.fillStyle = 'rgba(228,237,243,.75)';
+    for (const f of flakes) {
+      f.y += f.s * dpr; f.d += .01; f.x += Math.sin(f.d) * .3 * dpr;
+      if (f.y > hgt + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  if (count) requestAnimationFrame(tick);
+})();
+
+boot().catch((err) => { console.error(err); $('summary').textContent = "The list didn't load. Refresh to try again."; });
+</script>
+</body>
+</html>

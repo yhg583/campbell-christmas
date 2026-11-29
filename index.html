@@ -590,7 +590,7 @@ function render() {
   const people = [...parties.values()].reduce((s, n) => s + n, 0);
   const sum = $('summary'); sum.textContent = '';
   if (!loaded) sum.append(h('span', { class: 'loading' }, 'Setting the table…'));
-  else sum.append(h('b', {}, dishes.length), dishes.length === 1 ? ' dish' : ' dishes', ' · ', h('b', {}, open), open === 1 ? ' spot open' : ' spots open', ' · ', h('b', {}, people), people === 1 ? ' person coming' : ' people coming');
+  else sum.append(h('b', {}, dishes.length), dishes.length === 1 ? ' dish' : ' dishes', ' · ', ...(open ? [h('b', {}, open), ' more needed'] : ['every dish covered']), ' · ', h('b', {}, people), people === 1 ? ' person coming' : ' people coming');
 
   // still needed pills
   const need = $('needed'); need.textContent = '';
@@ -598,7 +598,7 @@ function render() {
   if (loaded && short.length) {
     need.append(h('span', { class: 'needed-label' }, 'Still needed:'));
     for (const c of short) need.append(h('button', { class: 'pill', type: 'button', onclick: () => startWith(c.id) }, c.label + ' ', h('span', { class: 'n' }, `×${c.need - byCat.get(c.id).length}`)));
-  } else if (loaded) need.append(h('span', { class: 'needed-label' }, 'Every spot is covered. Extras are always welcome!'));
+  } else if (loaded) need.append(h('span', { class: 'needed-label' }, 'Every dish is covered. Extras are always welcome!'));
 
   // category cards
   const cats = $('cats'); cats.textContent = '';
@@ -627,7 +627,7 @@ function render() {
   for (const c of config.categories) {
     const span = document.querySelector(`[data-cat="${c.id}"]`); if (!span) continue;
     const left = c.need - byCat.get(c.id).length;
-    span.replaceChildren(c.label + ' ', h('small', {}, left > 0 ? `${left} open` : 'covered'));
+    span.replaceChildren(c.label + ' ', h('small', {}, left > 0 ? `${left} needed` : 'covered'));
   }
   checkDup();
 
@@ -900,7 +900,7 @@ $('copyNeeded').onclick = async (e) => {
   const dishes = live('dish');
   const lines = [`${config.title}: ${$('when').textContent}`, 'Still needed:'];
   for (const c of config.categories) { const left = c.need - dishes.filter((d) => d.cat === c.id).length; if (left > 0) lines.push(`• ${c.label} ×${left}`); }
-  if (lines.length === 2) lines.push('• Nothing! Every spot is covered.');
+  if (lines.length === 2) lines.push('• Every dish is covered! Extras always welcome.');
   lines.push(`Sign up: ${location.href.split('#')[0].split('?')[0]}`);
   const text = lines.join('\n');
   try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into the group text.'); }

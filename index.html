@@ -584,7 +584,10 @@ function render() {
 
   // summary
   const open = config.categories.reduce((s, c) => s + Math.max(0, c.need - byCat.get(c.id).length), 0);
-  const people = dishes.reduce((s, d) => s + d.n, 0);
+  // one person can bring several dishes: count each name once, at their largest party size
+  const parties = new Map();
+  for (const d of dishes) { const k = d.name.trim().toLowerCase().replace(/\s+/g, ' '); parties.set(k, Math.max(parties.get(k) || 0, d.n)); }
+  const people = [...parties.values()].reduce((s, n) => s + n, 0);
   const sum = $('summary'); sum.textContent = '';
   if (!loaded) sum.append(h('span', { class: 'loading' }, 'Setting the table…'));
   else sum.append(h('b', {}, dishes.length), dishes.length === 1 ? ' dish' : ' dishes', ' · ', h('b', {}, open), open === 1 ? ' spot open' : ' spots open', ' · ', h('b', {}, people), people === 1 ? ' person coming' : ' people coming');

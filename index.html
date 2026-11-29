@@ -569,7 +569,7 @@ function setupStatic() {
   }
   // amounts
   const amts = $('amts');
-  for (const a of [5, 10, 20, 30, 50]) amts.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'amt', value: a, id: 'amt-' + a }), h('span', {}, money(a))));
+  for (const a of [5, 10, 15, 20]) amts.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'amt', value: a, id: 'amt-' + a }), h('span', {}, money(a))));
   amts.append(h('label', { class: 'chip' }, h('input', { type: 'radio', name: 'amt', value: 'other', id: 'amt-other' }), h('span', {}, 'Other')));
   amts.append(h('input', { type: 'number', id: 'amtOther', class: 'other-amt', min: 1, max: LIMITS.amount, step: 1, inputmode: 'numeric', placeholder: '$', 'aria-label': 'Other amount in dollars', hidden: true }));
   if (host) $('hostBar').hidden = false;
